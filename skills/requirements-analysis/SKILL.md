@@ -3,13 +3,17 @@ name: requirements-analysis
 description: >-
   Analyzes a task into goal, scope, constraints, scenarios, edge cases, and
   acceptance criteria; writes a requirements file. Use when the user invokes
-  /requirements_analysis or asks to clarify/capture requirements.
+  /requirements-analysis or asks to clarify or capture requirements. Do not
+  use for an adaptive design interview (use /sharpen) or to produce an
+  architecture decision (use /architect).
 disable-model-invocation: true
 ---
 
 # Requirements Analysis
 
-Invoke: **`/requirements_analysis`**
+Invoke: **`/requirements-analysis`**
+
+Hand off: adaptive interview → `/sharpen`; architecture → `/architect`.
 
 Turn the current chat task into clear, testable requirements. Portable — no
 project-specific hardcoding.

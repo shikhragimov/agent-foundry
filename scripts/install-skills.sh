@@ -5,6 +5,7 @@
 # Mapping:
 #   <repo>/skills/<name>  ->  ~/.cursor/skills/<name>           (Cursor user)
 #   <repo>/skills/<name>  ->  ~/.gemini/config/skills/<name>    (Antigravity / Gemini)
+#   <repo>/skills/<name>  ->  ~/.agents/skills/<name>           (Codex and other runtimes)
 #   <repo>/rules/<name>   ->  ~/.cursor/rules/<name>            (symlink)
 #   <repo>/hooks/<name>   ->  ~/.cursor/hooks/<name>            (symlink)
 #   <repo>/hooks.json     ->  ~/.cursor/hooks.json              (symlink, if present)
@@ -21,29 +22,40 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CURSOR_HOME="${CURSOR_HOME:-$HOME/.cursor}"
 GEMINI_SKILLS_HOME="${GEMINI_SKILLS_HOME:-$HOME/.gemini/config/skills}"
+AGENTS_SKILLS_HOME="${AGENTS_SKILLS_HOME:-$HOME/.agents/skills}"
 DRY_RUN=0
 INSTALL_CURSOR=1
 INSTALL_GEMINI=1
+INSTALL_AGENTS=1
 
 usage() {
   cat <<'EOF'
 Usage: install-skills.sh [options]
 
-  Copy skills from agent-foundry into Cursor and Antigravity discovery paths.
-  Skills are copied (symlinks are unreliable for skill discovery).
-  Cursor rules/hooks are symlinked. Unrelated existing paths are skipped.
+  Copy skills from agent-foundry into Cursor, Antigravity, and ~/.agents
+  discovery paths. Skills are copied (symlinks are unreliable for skill
+  discovery in Cursor/Antigravity). Cursor rules/hooks are symlinked.
+  Unrelated existing paths are skipped.
   System skills in ~/.cursor/skills-cursor are never touched.
 
 Targets:
   ~/.cursor/skills/<name>            Cursor (this user, all projects)
   ~/.gemini/config/skills/<name>     Antigravity / Gemini (global)
+  ~/.agents/skills/<name>            Codex and other runtimes that scan this path
+
+  Cursor also discovers ~/.agents/skills, so installing both Cursor and
+  agents targets may list the same skill twice in Cursor. Use --no-agents
+  if you want only ~/.cursor/skills for Cursor.
 
 Options:
   --dry-run              Print actions without writing
   --cursor-home DIR      Override Cursor home (default: ~/.cursor)
   --gemini-skills DIR    Override Gemini skills dir (default: ~/.gemini/config/skills)
+  --agents-skills DIR    Override agents skills dir (default: ~/.agents/skills)
   --cursor-only          Only install Cursor targets
   --gemini-only          Only install Gemini/Antigravity skills
+  --agents-only          Only install ~/.agents/skills
+  --no-agents            Skip the ~/.agents/skills target
   -h, --help             Show this help
 
 Legacy alias: link-to-cursor.sh → this script.
@@ -63,10 +75,17 @@ while [[ $# -gt 0 ]]; do
       GEMINI_SKILLS_HOME="$2"
       shift 2
       ;;
-    --cursor-only) INSTALL_CURSOR=1; INSTALL_GEMINI=0; shift ;;
-    --gemini-only) INSTALL_CURSOR=0; INSTALL_GEMINI=1; shift ;;
+    --agents-skills)
+      [[ $# -ge 2 ]] || { echo "error: --agents-skills needs a value" >&2; exit 2; }
+      AGENTS_SKILLS_HOME="$2"
+      shift 2
+      ;;
+    --cursor-only) INSTALL_CURSOR=1; INSTALL_GEMINI=0; INSTALL_AGENTS=0; shift ;;
+    --gemini-only) INSTALL_CURSOR=0; INSTALL_GEMINI=1; INSTALL_AGENTS=0; shift ;;
+    --agents-only) INSTALL_CURSOR=0; INSTALL_GEMINI=0; INSTALL_AGENTS=1; shift ;;
+    --no-agents) INSTALL_AGENTS=0; shift ;;
     # Backward-compat flags from link-to-cursor.sh (project install removed).
-    --user-only) INSTALL_CURSOR=1; INSTALL_GEMINI=0; shift ;;
+    --user-only) INSTALL_CURSOR=1; INSTALL_GEMINI=0; INSTALL_AGENTS=0; shift ;;
     --project-only)
       echo "error: --project-only removed; skills live in <repo>/skills only (no .cursor copy)" >&2
       exit 2
@@ -258,6 +277,7 @@ link_children() {
 log "repo:   $REPO_ROOT"
 [[ "$INSTALL_CURSOR" -eq 1 ]] && log "cursor: $CURSOR_HOME/skills"
 [[ "$INSTALL_GEMINI" -eq 1 ]] && log "gemini: $GEMINI_SKILLS_HOME"
+[[ "$INSTALL_AGENTS" -eq 1 ]] && log "agents: $AGENTS_SKILLS_HOME"
 [[ "$DRY_RUN" -eq 1 ]] && log "mode:   dry-run"
 
 if [[ "$INSTALL_CURSOR" -eq 1 ]]; then
@@ -269,6 +289,13 @@ if [[ "$INSTALL_GEMINI" -eq 1 ]]; then
     mkdir -p "$GEMINI_SKILLS_HOME"
   fi
   install_skill_children "$REPO_ROOT/skills" "$GEMINI_SKILLS_HOME" "skills (Gemini/Antigravity, copy)"
+fi
+
+if [[ "$INSTALL_AGENTS" -eq 1 ]]; then
+  if [[ "$DRY_RUN" -eq 0 ]]; then
+    mkdir -p "$AGENTS_SKILLS_HOME"
+  fi
+  install_skill_children "$REPO_ROOT/skills" "$AGENTS_SKILLS_HOME" "skills (~/.agents, copy)"
 fi
 
 if [[ "$INSTALL_CURSOR" -eq 1 ]]; then
@@ -287,5 +314,5 @@ log "done: installed=$installed skipped=$skipped missing_src=$missing_src"
 if [[ "$DRY_RUN" -eq 1 ]]; then
   log "(dry-run — no changes written)"
 else
-  log "Reload Cursor / Antigravity so skills appear."
+  log "Reload Cursor / Antigravity / Codex so skills appear."
 fi

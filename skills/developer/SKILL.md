@@ -2,13 +2,17 @@
 name: developer
 description: >-
   Implements the current task in the repository: changes code and adds needed
-  tests. Use when the user invokes /developer or asks to implement a feature/fix.
+  tests. Use when the user invokes /developer or asks to implement a feature
+  or planned change. Do not use to reproduce and fix a failing bug (use
+  /debugger) or only to run and repair the test suite (use /tester).
 disable-model-invocation: true
 ---
 
 # Developer
 
 Invoke: **`/developer`**
+
+Hand off: failing bug with repro → `/debugger`; suite-only repair → `/tester`.
 
 Implement the task from chat (and requirements if bound). Keep diffs focused.
 

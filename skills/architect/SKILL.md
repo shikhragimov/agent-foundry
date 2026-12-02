@@ -4,6 +4,8 @@ description: >-
   Turns requirements into an architecture decision: components, boundaries,
   data flow, tradeoffs, and an implementation plan. Writes an architecture doc.
   Use when the user invokes /architect or asks for a design after requirements.
+  Do not use to capture requirements (use /requirements-analysis) or to
+  implement application code (use /developer).
 disable-model-invocation: true
 ---
 
@@ -11,7 +13,9 @@ disable-model-invocation: true
 
 Invoke: **`/architect`**
 
-Sit after `/requirements_analysis` and before `/developer`. Produce a concrete
+Hand off: missing requirements → `/requirements-analysis`; implementation → `/developer`.
+
+Sit after `/requirements-analysis` and before `/developer`. Produce a concrete
 architecture decision — not code.
 
 ## Bindings
@@ -29,7 +33,7 @@ inventing a greenfield stack when the project already has one.
 ## Workflow
 
 1. Load requirements (`requirements` path / chat). If missing critical AC, stop
-   with questions or point back to `/requirements_analysis`.
+   with questions or point back to `/requirements-analysis`.
 2. Restate constraints that bind the design (scale, latency, language, deploy,
    security, “must reuse X”).
 3. Propose **one primary design** plus briefly rejected alternatives (why not).

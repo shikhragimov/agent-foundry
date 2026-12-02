@@ -2,13 +2,13 @@
 name: pre-committer
 description: >-
   Runs the project pre-commit command, fixes failures, and re-runs until clean
-  or blocked. Use when the user invokes /pre_committer or asks to prep for commit.
+  or blocked. Use when the user invokes /pre-committer or asks to prep for commit.
 disable-model-invocation: true
 ---
 
 # Pre-Committer
 
-Invoke: **`/pre_committer`**
+Invoke: **`/pre-committer`**
 
 Make the tree pass pre-commit checks. Fix only what hooks require.
 

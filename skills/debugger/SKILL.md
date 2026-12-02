@@ -2,13 +2,17 @@
 name: debugger
 description: >-
   Reproduces a bug, finds root cause, fixes it, and adds a regression test. Use
-  when the user invokes /debugger or asks to diagnose a failure/bug.
+  when the user invokes /debugger or asks to diagnose a failure or bug. Do not
+  use when the user only wants the suite run and failures fixed (use /tester),
+  or when implementing a new feature (use /developer).
 disable-model-invocation: true
 ---
 
 # Debugger
 
 Invoke: **`/debugger`**
+
+Hand off: suite-only repair → `/tester`; new feature work → `/developer`.
 
 Evidence-first debugging. Fix only after a credible root cause.
 

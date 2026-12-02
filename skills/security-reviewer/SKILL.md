@@ -3,14 +3,18 @@ name: security-reviewer
 description: >-
   Security review of code, configs, and threat-relevant design: authn/z, secrets,
   injection, supply chain, data exposure. Writes a security report. Use when the
-  user invokes /security_reviewer or asks for a security review (not the Cursor
+  user invokes /security-reviewer or asks for a security review (not the Cursor
   built-in /review-security subagent unless they ask for that specifically).
+  Do not use for a general alignment audit (use /auditor) or an adversarial
+  completeness review (use /devils-auditor).
 disable-model-invocation: true
 ---
 
 # Security Reviewer
 
-Invoke: **`/security_reviewer`**
+Invoke: **`/security-reviewer`**
+
+Hand off: alignment audit → `/auditor`; adversarial completeness review → `/devils-auditor`.
 
 Threat-focused review. Prefer evidence over generic checklists.
 

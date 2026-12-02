@@ -23,10 +23,15 @@ Targets:
 
 - `~/.cursor/skills/<name>` — Cursor
 - `~/.gemini/config/skills/<name>` — Antigravity / Gemini (all workspaces)
+- `~/.agents/skills/<name>` — Codex and other runtimes that scan this path
 
 Never touches `~/.cursor/skills-cursor`. After install, reload the IDE.
 
-Options: `--dry-run`, `--cursor-only`, `--gemini-only`.  
+Cursor also discovers `~/.agents/skills`, so the default install may list a
+skill twice in Cursor. Pass `--no-agents` to skip that target, or
+`--agents-only` / `--cursor-only` / `--gemini-only` to install just one.
+
+Options: `--dry-run`, `--cursor-only`, `--gemini-only`, `--agents-only`, `--no-agents`.  
 Legacy alias: `./scripts/link-to-cursor.sh`.
 
 ## Agent config MCP

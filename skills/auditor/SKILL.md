@@ -3,13 +3,17 @@ name: auditor
 description: >-
   Checks alignment of requirements, architecture, implementation, tests, and
   docs; writes an audit report. Use when the user invokes /auditor or asks for
-  a compliance/architecture audit.
+  a compliance or architecture audit. Do not use for an adversarial red-team
+  pass (use /devils-auditor), a threat-focused security review (use
+  /security-reviewer), or a hunt for generated filler (use /anti-slop).
 disable-model-invocation: true
 ---
 
 # Auditor
 
 Invoke: **`/auditor`**
+
+Hand off: adversarial pass → `/devils-auditor`; security review → `/security-reviewer`; generated filler → `/anti-slop`.
 
 Cross-check that the system matches what it claims. **Report-first** — do not
 fix unless the user asks after the report.

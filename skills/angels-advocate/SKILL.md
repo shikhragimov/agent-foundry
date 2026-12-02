@@ -2,15 +2,15 @@
 name: angels-advocate
 description: >-
   Steelmans and defends challenged decisions against criticism from chat,
-  reviewers, or /devils_auditor. Separates fair hits from weak attacks; keeps
-  warranted concessions. Use when the user invokes /angels_advocate, asks to
+  reviewers, or /devils-auditor. Separates fair hits from weak attacks; keeps
+  warranted concessions. Use when the user invokes /angels-advocate, asks to
   steelman a decision, or defend a design under critique.
 disable-model-invocation: true
 ---
 
 # Angel’s Advocate
 
-Invoke: **`/angels_advocate`**
+Invoke: **`/angels-advocate`**
 
 Counterpart to Devil’s Auditor: **defend** the decision under fire — strongest
 honest case, not cheerleading. (Same job people call *steelman*.)

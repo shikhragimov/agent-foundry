@@ -4,13 +4,16 @@ description: >-
   Reports concise read-only status of a running program, script, job, training
   run, or similar workload. Backend is project-dependent (local process,
   scolab-cli, ssh, kubectl, etc.). Use when the user invokes /status or asks
-  for runtime/ops status of something currently running.
+  for runtime or ops status of something currently running. Do not use to
+  restart or fix a failed job (use /job-operator).
 disable-model-invocation: true
 ---
 
 # Status
 
 Invoke: **`/status`**
+
+Hand off: diagnose, fix, or restart a job → `/job-operator`.
 
 Read-only snapshot of what is running (or supposed to be). Be brief.
 

@@ -3,13 +3,16 @@ name: job-operator
 description: >-
   Checks a Kubernetes job; on failure diagnoses, fixes obvious causes, and
   restarts; asks the user when uncertain. Use when the user invokes
-  /job_operator or asks to operate/restart a job.
+  /job-operator or asks to operate or restart a job. Do not use for a
+  read-only status snapshot (use /status). Mutating work — invoke explicitly.
 disable-model-invocation: true
 ---
 
 # Job Operator
 
-Invoke: **`/job_operator`**
+Invoke: **`/job-operator`**
+
+Hand off: read-only snapshot → `/status`.
 
 Operate one job safely. Prefer diagnose → minimal fix → restart over blind retries.
 

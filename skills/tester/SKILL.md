@@ -2,13 +2,17 @@
 name: tester
 description: >-
   Runs the project test suite, diagnoses failures, fixes, and re-runs the full
-  suite. Use when the user invokes /tester or asks to run/fix tests.
+  suite. Use when the user invokes /tester or asks to run or fix tests. Do not
+  use for evidence-first debugging of a product bug outside the suite (use
+  /debugger) or for implementing a new feature (use /developer).
 disable-model-invocation: true
 ---
 
 # Tester
 
 Invoke: **`/tester`**
+
+Hand off: product bug outside the suite → `/debugger`; new feature work → `/developer`.
 
 Get tests green. Prefer full suite when the bound/detected command is the suite.
 

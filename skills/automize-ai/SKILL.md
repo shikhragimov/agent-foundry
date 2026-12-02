@@ -3,7 +3,7 @@ name: automize-ai
 description: >-
   Mines recent agent chat for a repeated mechanical workflow and writes a
   re-runnable project-local tool into the bound output directory. Use when the
-  user invokes /automize_ai, asks to automate the last conversation, or to
+  user invokes /automize-ai, asks to automate the last conversation, or to
   capture a frequent agent task (reports, metrics, plots, canvas, harvest) as
   something they can re-run.
 disable-model-invocation: true
@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 # Automize AI
 
-Invoke: **`/automize_ai`**
+Invoke: **`/automize-ai`**
 
 Turn a thing the user keeps asking the agent to do into a **project-local**
 artifact they can re-run. The loop can be anything this repo actually does —
@@ -40,7 +40,7 @@ Do not invent a portable skill for the captured loop. It stays under `output`.
 Pick **one** workflow:
 
 1. User named it (or listed steps) → that.
-2. Else this chat already did real work before `/automize_ai` → that work.
+2. Else this chat already did real work before `/automize-ai` → that work.
 3. Else the previous conversation in this workspace (not this invocation),
    using whatever history is already available — do not assume an IDE's
    on-disk chat layout.

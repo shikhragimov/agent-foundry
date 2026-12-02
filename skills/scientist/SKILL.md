@@ -1,10 +1,12 @@
 ---
 name: scientist
 description: >-
-  Describes the scientific/mathematical approach for the task: models, formulas,
-  assumptions, and how they map to the system. Reads requirements, architecture,
-  and optional extra materials. Use when the user invokes /scientist or asks for
-  equations, formal approach, or research design after architecture.
+  Describes the scientific or mathematical approach for the task: models,
+  formulas, assumptions, and how they map to the system. Reads requirements,
+  architecture, and optional extra materials. Use when the user invokes
+  /scientist or asks for equations, a formal approach, or research design
+  after architecture. Do not use to rewrite architecture (use /architect)
+  or to implement code (use /developer).
 disable-model-invocation: true
 ---
 
@@ -12,7 +14,9 @@ disable-model-invocation: true
 
 Invoke: **`/scientist`**
 
-Usually after `/architect` (and `/requirements_analysis`). Produce the **approach
+Hand off: architecture gaps → `/architect`; implementation → `/developer`.
+
+Usually after `/architect` (and `/requirements-analysis`). Produce the **approach
 and formulas** — not production code and not a second architecture doc.
 
 ## Bindings

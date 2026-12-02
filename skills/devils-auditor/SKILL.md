@@ -3,13 +3,17 @@ name: devils-auditor
 description: >-
   Adversarial review: finds false claims, unfinished work, weak spots, and
   failure scenarios; writes a devil's-audit report. Use when the user invokes
-  /devils_auditor or wants a red-team style audit.
+  /devils-auditor or wants a red-team style audit. Do not use for a
+  compliance or alignment audit (use /auditor) or a dedicated security
+  review (use /security-reviewer).
 disable-model-invocation: true
 ---
 
 # Devil’s Auditor
 
-Invoke: **`/devils_auditor`**
+Invoke: **`/devils-auditor`**
+
+Hand off: alignment audit → `/auditor`; security review → `/security-reviewer`.
 
 Assume the happy path is wrong. Hunt false confidence.
 
