@@ -23,6 +23,20 @@ ui_ux:
   output: docs/ui.md
   review_output: reports/ui_review.md
 
+# Shared by /ux-test-hard (plan/critique/track) and /ux-test-lite (browser runs)
+ux_test:
+  # base_url: http://127.0.0.1:3000
+  requirements: docs/requirements.md
+  ui: docs/ui.md
+  meta_scenarios: docs/ux_meta_scenarios.md
+  # personas_override: docs/ux_personas.md
+  suite_output: reports/ux_test_suite.md
+  critique_output: reports/ux_critique.md
+  run_logs_dir: reports/ux_runs
+  # tracker: markdown | github | dead_simple_manager
+  tracker: markdown
+  # tracker_project: owner/repo-or-dsm-slug
+
 # Optional overrides only; prefer repo detection for language / layout
 development: {}
 
