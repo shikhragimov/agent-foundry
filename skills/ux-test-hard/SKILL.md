@@ -6,8 +6,8 @@ description: >-
   contextual shortcuts, hidden controls, animation jank, hierarchy). Optionally
   files tracker tasks. For strong/frontier models. Use when the user invokes
   /ux-test-hard or asks to plan or critique browser UX tests. Do not use for
-  static design/mockup review (use /ui-ux) or step-by-step browser execution
-  (use /ux-test-lite).
+  static design/mockup review (use /ui-ux), step-by-step browser execution
+  (use /ux-test-lite), or multi-variant synthetic A/B* (use /ui-ab-test).
 disable-model-invocation: true
 ---
 
@@ -16,11 +16,14 @@ disable-model-invocation: true
 Invoke: **`/ux-test-hard`**
 
 Hand off: static design/mockup review → `/ui-ux`; browser step execution →
-`/ux-test-lite`; alignment audit → `/auditor`.
+`/ux-test-lite`; multi-variant synthetic A/B* → `/ui-ab-test`; alignment
+audit → `/auditor`.
 
 **Planning and critique** for browser UX/UI testing. Pair with `/ux-test-lite`
-(lightweight/VLM runners). Do not drive the browser here unless the user
-explicitly asks this skill to both plan and run.
+(lightweight/VLM runners). For matched multi-variant comparisons with blind
+judging, prefer `/ui-ab-test` (this skill still supplies personas, scenario
+expansion, critique, and tracker filing). Do not drive the browser here unless
+the user explicitly asks this skill to both plan and run.
 
 Modes (pick from chat; default = plan if no run logs, else critique):
 

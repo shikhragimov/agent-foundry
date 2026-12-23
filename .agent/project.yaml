@@ -37,6 +37,25 @@ ux_test:
   tracker: markdown
   # tracker_project: owner/repo-or-dsm-slug
 
+# /ui-ab-test — synthetic multi-persona A/B* across UI variants
+ui_ab_test:
+  # variants:
+  #   A: { label: control, url: "http://127.0.0.1:3000" }
+  #   B: { label: treatment, url: "http://127.0.0.1:3001" }
+  # hypothesis: "Contextual Share on node view reduces click depth"
+  cohort: standard   # smoke | standard | deep
+  # personas: []     # optional override; else cohort preset via /ux-test-hard
+  # scenarios: docs/ux_meta_scenarios.md
+  order: alternate   # alternate | random | a-then-b
+  tracks: both       # vision | dom | both
+  run_root: reports/ui_ab
+  report_output: reports/ui_ab_report.md
+  summary_output: reports/ui_ab_summary.yaml
+  # budget: { max_clicks_per_case: 25, max_minutes_per_case: 8, max_parallel: 2 }
+  # repo_path: .     # optional frontend root for dom-code-walker
+  tracker: markdown
+  # tracker_project: owner/repo-or-dsm-slug
+
 # Optional overrides only; prefer repo detection for language / layout
 development: {}
 

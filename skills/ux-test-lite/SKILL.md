@@ -6,7 +6,8 @@ description: >-
   structured run-log telemetry for /ux-test-hard critique. For lightweight or
   local VLMs and fast cloud models. Use when the user invokes /ux-test-lite or
   assigns a browser UX run. Do not use for suite planning or critique (use
-  /ux-test-hard) or static design review (use /ui-ux).
+  /ux-test-hard), multi-variant synthetic A/B* (use /ui-ab-test), or static
+  design review (use /ui-ux).
 disable-model-invocation: true
 ---
 
@@ -14,7 +15,8 @@ disable-model-invocation: true
 
 Invoke: **`/ux-test-lite`**
 
-Hand off: suite planning / critique / tracker filing → `/ux-test-hard`; static
+Hand off: suite planning / critique / tracker filing → `/ux-test-hard`;
+multi-variant synthetic A/B* orchestration → `/ui-ab-test`; static
 design/mockup review → `/ui-ux`.
 
 **Browser execution only.** One **persona** + one **concrete scenario** per

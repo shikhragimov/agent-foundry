@@ -17,6 +17,7 @@ critique — not a locked browser vendor API.
 |-------|-----------|-----|
 | `/ux-test-hard` | Strong / frontier | Plan suite, critique logs, file tracker tasks |
 | `/ux-test-lite` | Local VLMs / fast cloud (e.g. Qwen3-VL, Qwen 3.6 MoE, Fara-class, small cloud) | Execute one persona × one scenario |
+| `/ui-ab-test` | Strong orchestrator | Matched A/B* across variants; dual-track dispatch; blind judge |
 
 Do not overload `/ui-ux` — that skill stays static design/mockup review.
 
