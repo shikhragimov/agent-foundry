@@ -23,6 +23,39 @@ ui_ux:
   output: docs/ui.md
   review_output: reports/ui_review.md
 
+# Shared by /ux-test-hard (plan/critique/track) and /ux-test-lite (browser runs)
+ux_test:
+  # base_url: http://127.0.0.1:3000
+  requirements: docs/requirements.md
+  ui: docs/ui.md
+  meta_scenarios: docs/ux_meta_scenarios.md
+  # personas_override: docs/ux_personas.md
+  suite_output: reports/ux_test_suite.md
+  critique_output: reports/ux_critique.md
+  run_logs_dir: reports/ux_runs
+  # tracker: markdown | github | dead_simple_manager
+  tracker: markdown
+  # tracker_project: owner/repo-or-dsm-slug
+
+# /ui-ab-test — synthetic multi-persona A/B* across UI variants
+ui_ab_test:
+  # variants:
+  #   A: { label: control, url: "http://127.0.0.1:3000" }
+  #   B: { label: treatment, url: "http://127.0.0.1:3001" }
+  # hypothesis: "Contextual Share on node view reduces click depth"
+  cohort: standard   # smoke | standard | deep
+  # personas: []     # optional override; else cohort preset via /ux-test-hard
+  # scenarios: docs/ux_meta_scenarios.md
+  order: alternate   # alternate | random | a-then-b
+  tracks: both       # vision | dom | both
+  run_root: reports/ui_ab
+  report_output: reports/ui_ab_report.md
+  summary_output: reports/ui_ab_summary.yaml
+  # budget: { max_clicks_per_case: 25, max_minutes_per_case: 8, max_parallel: 2 }
+  # repo_path: .     # optional frontend root for dom-code-walker
+  tracker: markdown
+  # tracker_project: owner/repo-or-dsm-slug
+
 # Optional overrides only; prefer repo detection for language / layout
 development: {}
 
