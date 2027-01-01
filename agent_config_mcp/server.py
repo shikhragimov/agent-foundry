@@ -8,13 +8,11 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 
+from agent_config_mcp.bundle import build_bundle
 from agent_config_mcp.catalog import (
     DocRef,
-    catalog_path,
     projects_root,
     read_doc,
-    resolve_agent_instructions,
-    resolve_project_agents,
     shared_docs,
 )
 
@@ -24,12 +22,16 @@ _INSTRUCTIONS = (
     "Agent Config MCP is read-only. It serves instruction markdown for lab agents.\n"
     "\n"
     "Map: rules/catalog.json — each entry is uri (MCP resource) → path under "
-    "agent-foundry (usually rules/*.md). Upstream sources for refresh: "
+    "agent-foundry (usually rules/*.md). Handbook: skills_registry.md as "
+    "agent-config://shared/skills-registry. Upstream sources for refresh: "
     "stash/rules-upstream.md.\n"
     "\n"
-    "At session start call get_bundle(project=<folder>) once. Optional agent=<id> "
-    "adds config/agents/<id>.md. You can also read shared resources by uri "
-    "(agent-config://shared/...). Does not replace graph-memory or Dead Simple Manager."
+    "At session start call get_bundle(project=<folder>) once. Default mode=full "
+    "returns every shared rule. Pass rule=<slug> for one document. "
+    "Small/local models: get_bundle(mode='compact') for a short index. "
+    "Optional agent=<id> adds config/agents/<id>.md. You can also read shared "
+    "resources by uri (agent-config://shared/...). Does not replace graph-memory "
+    "or Dead Simple Manager."
 )
 
 
@@ -65,79 +67,39 @@ def create_mcp() -> MCPServer:
     @mcp.tool(
         title="Get instruction bundle",
         description=(
-            "Return shared lab instructions (from rules/ via rules/catalog.json) "
-            "plus optional project AGENTS.md and agent overlay, concatenated. "
-            "Call once at session start. "
+            "Return shared lab instructions (from rules/ via rules/catalog.json, "
+            "plus the skills_registry handbook). Default: all rules, mode=full. "
+            "rule: optional slug/uri/filename for one document "
+            "(e.g. lab-services, skills-registry). "
+            "mode: full (default, complete texts) or compact (names + one-liners "
+            "for small/local models). "
             "project: folder name (e.g. infra, graph-memory-mcp). "
-            "agent: optional id for config/agents/<id>.md."
+            "agent: optional id for config/agents/<id>.md. "
+            "Call once at session start."
         ),
         annotations=ToolAnnotations(readOnlyHint=True),
     )
     def get_bundle(
         project: str | None = None,
         agent: str | None = None,
+        rule: str | None = None,
+        mode: str | None = None,
     ) -> dict[str, Any]:
-        refs: list[DocRef] = list(shared_docs())
-        if project:
-            pref = resolve_project_agents(project, root)
-            if pref:
-                refs.append(pref)
-        if agent:
-            aref = resolve_agent_instructions(agent)
-            if aref:
-                refs.append(aref)
-
-        sections: list[dict[str, Any]] = []
-        missing: list[str] = []
-        parts: list[str] = []
-
-        for ref in refs:
-            display = ref.rel_path or ref.path.name
-            text, err = read_doc(ref)
-            if err:
-                missing.append(err)
-                sections.append(
-                    {
-                        "uri": ref.uri,
-                        "title": ref.title,
-                        "ok": False,
-                        "error": err,
-                        "path": display,
-                    }
-                )
-                continue
-            if text is None:
-                missing.append(f"optional missing: {display}")
-                sections.append(
-                    {
-                        "uri": ref.uri,
-                        "title": ref.title,
-                        "ok": False,
-                        "error": "optional missing",
-                        "path": display,
-                    }
-                )
-                continue
-            sections.append(
-                {
-                    "uri": ref.uri,
-                    "title": ref.title,
-                    "ok": True,
-                    "path": display,
-                    "chars": len(text),
-                }
-            )
-            parts.append(f"<!-- {ref.uri} | {ref.title} -->\n\n{text.rstrip()}\n")
-
-        return {
-            "success": True,
-            "catalog": "rules/catalog.json",
-            "project": project,
-            "agent": agent,
-            "sections": sections,
-            "missing": missing,
-            "bundle": "\n---\n\n".join(parts),
-        }
+        try:
+            return build_bundle(project=project, agent=agent, rule=rule, mode=mode)
+        except ValueError as exc:
+            return {
+                "success": False,
+                "catalog": "rules/catalog.json",
+                "project": project,
+                "agent": agent,
+                "rule": rule,
+                "mode": mode,
+                "sections": [],
+                "missing": [str(exc)],
+                "bundle": "",
+                "error": str(exc),
+            }
 
     return mcp
 

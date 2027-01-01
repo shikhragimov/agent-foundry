@@ -25,15 +25,16 @@ Targets:
 
 - `~/.cursor/skills/<name>` — Cursor
 - `~/.gemini/config/skills/<name>` — Antigravity / Gemini (all workspaces)
-- `~/.agents/skills/<name>` — Codex and other runtimes that scan this path
+- `~/.agents/skills/<name>` — shared agents path (some runtimes)
+- `~/.codex/skills/<name>` — Codex user skills (`$CODEX_HOME/skills`)
 
-Never touches `~/.cursor/skills-cursor`. After install, reload the IDE.
+Never touches `~/.cursor/skills-cursor` or Codex `~/.codex/skills/.system`. After install, reload the IDE.
 
 Cursor also discovers `~/.agents/skills`, so the default install may list a
 skill twice in Cursor. Pass `--no-agents` to skip that target, or
-`--agents-only` / `--cursor-only` / `--gemini-only` to install just one.
+`--agents-only` / `--codex-only` / `--cursor-only` / `--gemini-only` to install just one.
 
-Options: `--dry-run`, `--cursor-only`, `--gemini-only`, `--agents-only`, `--no-agents`.  
+Options: `--dry-run`, `--cursor-only`, `--gemini-only`, `--agents-only`, `--codex-only`, `--no-agents`, `--no-codex`.  
 Legacy alias: `./scripts/link-to-cursor.sh`.
 
 ## Playwright MCP (UX browser skills)
@@ -54,8 +55,20 @@ Thin read-only Streamable HTTP MCP: serves instruction markdown. URI map is loca
 
 ```bash
 uv sync
-uv run agent-config-mcp --host 127.0.0.1 --port 8090
-# http://127.0.0.1:8090/mcp
+uv run agent-config-mcp --port 8090
+# listens 0.0.0.0 when free; if Tailscale serve owns :8090, binds 127.0.0.1 + LAN IP
+# http://127.0.0.1:8090/mcp  ·  http://<lan>:8090/mcp  ·  Tailscale via serve → localhost
 ```
 
 Session start: `get_bundle(project="<folder>")` once. Optional `agent=<id>` adds `config/agents/<id>.md`.
+
+`get_bundle` defaults to **all** shared rules in **`mode=full`** (complete markdown). That is the large-model / long-context path.
+
+| Goal | Call |
+|------|------|
+| All rules, full text (default) | `get_bundle(project="<folder>")` or `get_bundle(project="<folder>", mode="full")` |
+| One rule | `get_bundle(rule="lab-services")` — slug, filename, title, or `agent-config://shared/...` URI |
+| Skills handbook | `get_bundle(rule="skills-registry")` — serves foundry-root `skills_registry.md` |
+| Small / local models | `get_bundle(project="<folder>", mode="compact")` — rule names + one-liners, skill names + one-liners |
+
+Host default for compact: set env `AGENT_CONFIG_DEFAULT_MODE=compact` on the MCP process. Per-call `mode=` always wins. Restart `agent-config-mcp` after catalog or handbook changes.
