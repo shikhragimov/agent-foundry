@@ -1,0 +1,22 @@
+{
+  "browser": {
+    "browserName": "chromium",
+    "isolated": true,
+    "launchOptions": {
+      "headless": true
+    }
+  },
+  "capabilities": ["vision", "devtools", "testing", "storage"],
+  "console": {
+    "level": "warning"
+  },
+  "timeouts": {
+    "action": 8000,
+    "navigation": 60000,
+    "settle": 500
+  },
+  "imageResponses": "allow",
+  "snapshot": {
+    "mode": "full"
+  }
+}

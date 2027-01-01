@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "@playwright/mcp@latest",
+        "--config",
+        "config/playwright-mcp/mcp.chromium-headless.json"
+      ]
+    }
+  }
+}

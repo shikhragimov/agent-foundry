@@ -25,6 +25,9 @@ across matched synthetic cohorts. Excellent for **pre-release** friction,
 task completion, and visual/DOM defect comparison. **Not** a substitute for
 real human traffic, conversion stats, or ungrounded aesthetic preference scores.
 
+**Default browser stack (both tracks):** Playwright MCP (`@playwright/mcp`) +
+**Chrome Headless Shell**. See `references/playwright-mcp.md`.
+
 ## Asterisk (say this once per report)
 
 > Agent A/B* measures objective UX friction under synthetic personas. It does
@@ -44,6 +47,8 @@ Read **only** `.agent/project.yaml` → `ui_ab_test`.
 | `budget` | Max parallel runs, max minutes, max clicks/case | protocol defaults |
 | `order` | `alternate` / `random` / `a-then-b` | `alternate` |
 | `tracks` | `vision` / `dom` / `both` | `both` |
+| `browser` | Driver id | `playwright_mcp` (Chrome Headless Shell) |
+| `playwright_mcp_config` | MCP config path | `config/playwright-mcp/mcp.chromium-headless.json` if present |
 | `run_root` | Root for manifests, logs, blinds | `reports/ui_ab` |
 | `report_output` | Executive Markdown report | `reports/ui_ab_report.md` |
 | `summary_output` | Machine-readable summary | `reports/ui_ab_summary.yaml` |
@@ -61,12 +66,13 @@ dir): `/ux-test-hard` and `/ux-test-lite` — see `references/ab-protocol.md`.
 Orchestrator (/ui-ab-test + /ux-test-hard planning/critique)
     │
     ├─ matched persona × scenario matrix (identical on every variant)
+    │   Driver: Playwright MCP + Chrome Headless Shell (all cells)
     │
-    ├─ Track A: vision-walker  → /ux-test-lite on screenshot/VLM agents
-    │            (Fara / UI-TARS / Mistral-Nano class, etc.)
+    ├─ Track A: vision-walker  → /ux-test-lite on VLM agents
+    │            (screenshots + vision caps; Fara / UI-TARS / …)
     │
     └─ Track B: dom-code-walker → strong coding models
-                 (live DOM, a11y tree, console/network, optional source)
+                 (a11y snapshots, console/network, optional source)
          │
          ▼
     Blind judge (labels → Variant X / Variant Y) → decision rubric
@@ -85,8 +91,9 @@ Details: `references/dual-track-workers.md`.
 3. **Dispatch runners** — Prefer native subagent spawn when the runtime
    supports it. Otherwise write **ready-to-run dispatch briefs** (one brief
    per case×variant×track) and execute sequentially/batches yourself.
-   Enforce: fresh browser storage per run, matched budgets, `order` policy
-   (alternate or randomize A/B to reduce warmup/cache bias).
+   Enforce: Playwright MCP + headless shell on every cell, fresh isolated
+   browser state per run, matched budgets, `order` policy (alternate or
+   randomize A/B to reduce warmup/cache bias).
 4. **Collect telemetry** — Structured run logs compatible with
    `/ux-test-lite` schema; dual-track extras in
    `references/dual-track-workers.md`.
@@ -116,6 +123,7 @@ Details: `references/dual-track-workers.md`.
 - `references/dual-track-workers.md` — vision-walker vs dom-code-walker briefs
 - `references/metrics-and-judging.md` — metrics, rubric, anti-bias rules
 - `references/report-template.md` — Markdown report + YAML/JSON summary shapes
+- `references/playwright-mcp.md` — default Playwright MCP + headless shell
 
 Sibling skills (installed beside this skill): `/ux-test-hard`, `/ux-test-lite`.
 

@@ -60,7 +60,8 @@ keep the same fields).
 - started_at:
 - ended_at:
 - runtime: <agent runtime name if known>
-- browser_tool: <tool/API used, if any>
+- browser_tool: playwright-mcp   # default; note if unavailable
+- browser_engine: chrome-headless-shell
 
 ## Outcome
 - status: pass | stuck | abandon

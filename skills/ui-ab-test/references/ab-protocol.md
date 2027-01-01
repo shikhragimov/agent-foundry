@@ -51,8 +51,9 @@ Rules:
 
 1. Identical goals, expected outcomes, constraints, max clicks, abandon rules.
 2. Identical step/time budgets (`budget` binding or defaults below).
-3. **Fresh browser state** per cell: clear cookies/storage/cache (or new
-   profile/context). No shared session across variants.
+3. **Fresh browser state** per cell: Playwright MCP `--isolated` (or clear
+   cookies/storage). No shared session across variants. Same driver on every
+   cell: `@playwright/mcp` + Chrome Headless Shell (`references/playwright-mcp.md`).
 4. **Execution order** (`order`):
    - `alternate` (default): A,B,A,B… or round-robin across variants
    - `random`: shuffle cells with a recorded seed

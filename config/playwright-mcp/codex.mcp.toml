@@ -1,0 +1,13 @@
+# Codex / ~/.codex-style MCP server entry (TOML).
+# Merge the [mcp_servers.playwright] table into your Codex MCP config.
+# Paths: prefer repo-relative --config when the workspace is agent-foundry,
+# or use CLI flags (portable across projects).
+
+[mcp_servers.playwright]
+command = "npx"
+args = [
+  "@playwright/mcp@latest",
+  "--headless",
+  "--isolated",
+  "--caps=vision,devtools,testing,storage",
+]

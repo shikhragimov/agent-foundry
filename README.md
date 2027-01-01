@@ -7,6 +7,8 @@ Portable agent skills + example project bindings (Cursor + Antigravity), plus a 
 skills/                      # source of truth (role skills, etc.)
 skills/_portable/BINDING.md
 scripts/install-skills.sh    # install into IDE discovery paths
+scripts/install-playwright-mcp.sh  # UX browser stack (@playwright/mcp + headless shell)
+config/playwright-mcp/       # MCP client snippets for UX skills
 agent_config_mcp/            # Streamable HTTP MCP (get_bundle + resources)
 rules/                       # local served markdown + catalog.json (uri → path; gitignored)
 stash/                       # upstream refresh hints (gitignored)
@@ -33,6 +35,18 @@ skill twice in Cursor. Pass `--no-agents` to skip that target, or
 
 Options: `--dry-run`, `--cursor-only`, `--gemini-only`, `--agents-only`, `--no-agents`.  
 Legacy alias: `./scripts/link-to-cursor.sh`.
+
+## Playwright MCP (UX browser skills)
+
+Default driver for `/ux-test-lite`, `/ux-test-hard`, and `/ui-ab-test`:
+
+```bash
+./scripts/install-playwright-mcp.sh
+./scripts/install-playwright-mcp.sh --check
+```
+
+Wire the IDE MCP client with snippets under `config/playwright-mcp/`
+(Cursor, Codex, Claude Code, Antigravity, generic), then reload.
 
 ## Agent config MCP
 

@@ -20,10 +20,12 @@ Hand off: static design/mockup review → `/ui-ux`; browser step execution →
 audit → `/auditor`.
 
 **Planning and critique** for browser UX/UI testing. Pair with `/ux-test-lite`
-(lightweight/VLM runners). For matched multi-variant comparisons with blind
-judging, prefer `/ui-ab-test` (this skill still supplies personas, scenario
-expansion, critique, and tracker filing). Do not drive the browser here unless
-the user explicitly asks this skill to both plan and run.
+(lightweight/VLM runners). Default browser stack for runners:
+**Playwright MCP (`@playwright/mcp`) + Chrome Headless Shell** — see
+`references/playwright-mcp.md`. For matched multi-variant comparisons with
+blind judging, prefer `/ui-ab-test` (this skill still supplies personas,
+scenario expansion, critique, and tracker filing). Do not drive the browser
+here unless the user explicitly asks this skill to both plan and run.
 
 Modes (pick from chat; default = plan if no run logs, else critique):
 
@@ -47,6 +49,8 @@ Read **only** `.agent/project.yaml` → `ux_test` (shared with `/ux-test-lite`).
 | `suite_output` | Planned suite path | `reports/ux_test_suite.md` |
 | `critique_output` | Critique report path | `reports/ux_critique.md` |
 | `run_logs_dir` | Runner log directory | `reports/ux_runs` |
+| `browser` | Driver id | `playwright_mcp` (Chrome Headless Shell) |
+| `playwright_mcp_config` | Optional path to MCP config JSON | `config/playwright-mcp/mcp.chromium-headless.json` if present |
 | `tracker` | `markdown` / `github` / `dead_simple_manager` | `markdown` |
 | `tracker_project` | DSM project slug / GitHub `owner/repo` | detect or ask if filing |
 
@@ -70,8 +74,9 @@ Do not load other YAML sections. Expand reads only when blocked.
 ## Critique mode
 
 1. Ingest structured run logs from `run_logs_dir` (and paths named in chat):
-   click paths/counts, screenshots, DOM/console/network errors, a11y notes,
-   animation observations, pass/stuck/abandon outcomes.
+   click paths/counts, a11y snapshots / refs used, screenshots, console/network
+   errors, optional video/trace paths, animation observations,
+   pass/stuck/abandon outcomes.
 2. Evaluate explicitly:
    - **Click depth** to each goal (count + path)
    - **Flow friction** (dead ends, re-navigation, modal traps)
@@ -97,7 +102,8 @@ to critique report + run-log evidence. Skip filing if the user declines.
 - `references/scenario-format.md` — meta vs concrete scenario authoring
 - `references/personas.md` — base personas + project overrides
 - `references/trackers.md` — DSM MCP / GitHub Issues / Markdown filing
-- `references/runtimes.md` — runtime-agnostic pairing notes
+- `references/playwright-mcp.md` — default Playwright MCP + headless shell
+- `references/runtimes.md` — runtime pairing + install pointers
 
 ## Autonomy
 
