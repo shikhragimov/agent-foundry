@@ -58,6 +58,27 @@ def catalog_path() -> Path:
     return foundry_root() / _CATALOG_REL
 
 
+_HANDBOOK = DocRef(
+    uri="agent-config://shared/skills-registry",
+    title="Skills registry",
+    path=foundry_root() / "skills_registry.md",
+    rel_path="skills_registry.md",
+)
+
+
+def handbook_docs() -> list[DocRef]:
+    """Foundry-root handbooks served like rules/, even if catalog.json omits them."""
+    path = foundry_root() / "skills_registry.md"
+    return [
+        DocRef(
+            uri=_HANDBOOK.uri,
+            title=_HANDBOOK.title,
+            path=path,
+            rel_path="skills_registry.md",
+        )
+    ]
+
+
 def shared_docs() -> list[DocRef]:
     """Shared resources from rules/catalog.json (paths relative to foundry root)."""
     path = catalog_path()
@@ -67,6 +88,7 @@ def shared_docs() -> list[DocRef]:
     entries = data.get("shared") or []
     base = foundry_root()
     out: list[DocRef] = []
+    seen: set[str] = set()
     for item in entries:
         uri = str(item.get("uri") or "").strip()
         title = str(item.get("title") or uri).strip()
@@ -84,7 +106,40 @@ def shared_docs() -> list[DocRef]:
                 rel_path=rel.replace("\\", "/"),
             )
         )
+        seen.add(uri)
+    for extra in handbook_docs():
+        if extra.uri not in seen:
+            out.append(extra)
+            seen.add(extra.uri)
     return out
+
+
+def _rule_keys(ref: DocRef) -> set[str]:
+    keys = {
+        ref.uri.lower(),
+        ref.title.lower(),
+        (ref.rel_path or "").lower(),
+        Path(ref.rel_path or ref.path.name).name.lower(),
+        Path(ref.rel_path or ref.path.name).stem.lower(),
+        ref.uri.rsplit("/", 1)[-1].lower(),
+    }
+    return {k for k in keys if k}
+
+
+def find_shared_rule(name: str) -> DocRef | None:
+    """Resolve one shared rule/handbook by uri, slug, filename, or title."""
+    needle = (name or "").strip().lower()
+    if not needle:
+        return None
+    if needle.startswith("agent-config://"):
+        for ref in shared_docs():
+            if ref.uri.lower() == needle:
+                return ref
+        return None
+    matches = [ref for ref in shared_docs() if needle in _rule_keys(ref)]
+    if len(matches) == 1:
+        return matches[0]
+    return None
 
 
 def resolve_project_agents(project: str, root: Path | None = None) -> DocRef | None:

@@ -66,6 +66,12 @@ ui_ab_test:
 # Optional overrides only; prefer repo detection for language / layout
 development: {}
 
+refactor:
+  # mode: guided | auto. guided writes the registry and waits.
+  mode: guided
+  output: reports/refactor-registry.yaml
+  # verify: optional command run after applied items
+
 tools:
   pre_commit:
     command: uv run pre-commit run --all-files

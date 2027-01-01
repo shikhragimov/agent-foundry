@@ -1,6 +1,6 @@
 # Skills registry
 
-Portable skills from this repo. Installed via `./scripts/install-skills.sh` as **copies** into `~/.cursor/skills` (Cursor), `~/.gemini/config/skills` (Antigravity/Gemini), and `~/.agents/skills` (Codex and other runtimes). Does not touch `~/.cursor/skills-cursor`. Symlinks are avoided for skills because Cursor/Antigravity often fail to discover them. Source of truth: `<repo>/skills/` (no project `.cursor/skills` mirror).
+Portable skills from this repo. Installed via `./scripts/install-skills.sh` as **copies** into `~/.cursor/skills` (Cursor), `~/.gemini/config/skills` (Antigravity/Gemini), `~/.agents/skills` (shared agents path), and `~/.codex/skills` (Codex). Does not touch `~/.cursor/skills-cursor` or Codex `~/.codex/skills/.system`. Symlinks are avoided for skills because Cursor/Antigravity often fail to discover them. Source of truth: `<repo>/skills/` (no project `.cursor/skills` mirror). Agent config serves this file as handbook `agent-config://shared/skills-registry`.
 
 | Skill | Slash | Binding (`.agent/project.yaml`) | What it does | Autonomy | Notes |
 |-------|-------|----------------------------------|--------------|----------|-------|
@@ -13,6 +13,7 @@ Portable skills from this repo. Installed via `./scripts/install-skills.sh` as *
 | ux-test-lite | `/ux-test-lite` | `ux_test` | Execute one persona × one concrete browser scenario with post-step verify + run logs | Drive browser + write run log; no critique/filing | Lightweight/local VLMs; default Playwright MCP (`@playwright/mcp`) + headless shell |
 | ui-ab-test | `/ui-ab-test` | `ui_ab_test` | Synthetic multi-persona A/B* across UI variants; dual-track runners; blind critique + Ship/Keep/Iterate rubric | Orchestrate matrix/dispatch/report; optional tracker filing | Same Playwright MCP stack on vision + DOM tracks; see `config/playwright-mcp/` |
 | developer | `/developer` | `development` | Implements task; edits code + needed tests | Modify code/tests; no commit | Prefer repo detection; use `docs/architecture.md` if present |
+| refactor | `/refactor` | `refactor` | Dead code, duplicated logic, local refactors, leftover artifacts via an editable registry | guided writes the registry and waits; auto applies low-risk items | Default mode guided; `force` means auto; output `reports/refactor-registry.yaml` |
 | pre-committer | `/pre-committer` | `tools.pre_commit` | Run pre-commit, fix, re-run until green | Fix for hooks only; no `--no-verify` | Distinct from legacy `pre-commiter` (one *t*) still in `~/.cursor/skills` |
 | tester | `/tester` | `tools.tests` | Full test suite → diagnose → fix → re-run full suite | Fix code/tests; don’t weaken asserts | Uses ready-to-run `command` from YAML |
 | debugger | `/debugger` | `debug` | Repro → root cause → fix → regression test | Fix + regression test; no commit | Evidence-first; ask if cause unclear |
